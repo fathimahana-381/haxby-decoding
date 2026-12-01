@@ -12,7 +12,7 @@ Created the GitHub repo, set up a Colab notebook, and emailed recommender.
 - One thing I didn't understand: naming each part across the ventral temporal cortex since each category produce different pattern of activity, the meaning for each color variations (the given scale)
 
 ## Steps
-1. Load the data: brain scan + ladel
+1. Load the data: brain scan + label
 2. Mask: focus on the particular part (ventral temporal cortex)
 3. Split by run: teach some runs & keep one run (as hidden) for exam
 4. Train: teach with those some runs
