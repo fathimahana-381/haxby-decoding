@@ -30,4 +30,19 @@ Created the GitHub repo, set up a Colab notebook, and emailed recommender.
 seconds per scan: 2.5
 - Confused about: nothing yet
 
+## 02-12-2026
+# Load the labels and count them
+Before training this proves:
+ 1. Nothing is missing or odd. The counts match the plan.
+ 2. It's balanced. A robot can't win by favouring one category. (in this, each category has exactly 108) 
+ 3. Every run contains every category. So when you hide one run for the exam, the robot      is tested on all 8 categories.
+
+From the output:
+- 1,452 scans
+- 12 runs (0 to 11)
+- 8 categories(each has 108 scans per run) + rest (588 scans per run)
+
+_What does a robot that always guesses the same thing score?_
+With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40% of the time, which looks good but means nothing. We remove 'rest', so the 8 categories are equal and always guessing one is right **1 in 8 = 12.5%** of the time. That's the "luck level" the real result has to beat.
+
 
