@@ -45,4 +45,16 @@ From the output:
 _What does a robot that always guesses the same thing score?_
 With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40% of the time, which looks good but means nothing. We remove 'rest', so the 8 categories are equal and always guessing one is right **1 in 8 = 12.5%** of the time. That's the "luck level" the real result has to beat.
 
+## 03-12-2026
+#  Look at the brain
+- What I did :
+  Drew the ventral temporal mask on top of an average brain picture.
+  The mask is a stencil that shows which part of the brain I will use.
+- What I saw :
+  The mask is a small patch low in the brain, toward the back.
+  The mask has 464 voxels. (A voxel is one tiny cube of brain.)
+- Face mask : The part of the brain that reacted more to faces.
+- House mask : The part of the brain that reacted more to houses.
+- What is confusing : nothing so far
+
 
