@@ -47,14 +47,16 @@ With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40%
 
 ## 03-12-2026
 #  Look at the brain
-- What I did :
-  Drew the ventral temporal mask on top of an average brain picture.
-  The mask is a stencil that shows which part of the brain I will use.
-- What I saw :
-  The mask is a small patch low in the brain, toward the back.
-  The mask has 464 voxels. (A voxel is one tiny cube of brain.)
-- Face mask : The part of the brain that reacted more to faces.
-- House mask : The part of the brain that reacted more to houses.
-- What is confusing : nothing so far
+- Drew the ventral temporal mask over an average brain image. It sits low and toward the back of the brain. Saved as figures/mask_vt.png.
+- Voxel counts per mask:
+  * ventral temporal: 464 (matches the nilearn example page)
+  * face: 30
+  * face (little): 09
+  * house: 118
+  * house (little): 48
+- Face mask = brain area that responded more to face in this experiment.
+  House mask = area that responded more to houses.
+- Caution: These two masks were picked using this same experiment's data, so using them to "prove" faces and houses are decoded is partly circular.
+- Confused about: nothing so far
 
 
