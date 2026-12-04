@@ -59,4 +59,15 @@ With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40%
 - Caution: These two masks were picked using this same experiment's data, so using them to "prove" faces and houses are decoded is partly circular.
 - Confused about: nothing so far
 
+## 04-12-2026
+# Turn scans into a table
+- Used NiftiMasker with the ventral temporal mask, per-run z-scoring and detrending
+- X_all shape: 1452, 464
+- After removing rest: X shape 864, 464
+- A row: one scan
+  A column: one voxel
+- Y: The answer for each scan
+  groups: run number (needed on Day 8)
+
+
 
