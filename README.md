@@ -3,7 +3,7 @@ I'm a student learning computational neuroscience (through MIT Introduction to t
 Human Brain, deep learning, Neuromatch Academy) and building this as my
 first hands-on project.
 
-##Haxby Decoding
+## Haxby Decoding
 A learning project: can a computer guess what a person was looking at
 (a face, a house, a cat, and so on) just from their fMRI brain scan?
 
