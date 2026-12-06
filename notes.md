@@ -1,9 +1,9 @@
 ### Project notes
 
-## 27-11-2026
+## Day 01
 Created the GitHub repo, set up a Colab notebook, and emailed recommender.
 
-## 30-11-2026
+## Day 02
 # Haxby paper 
 - What people were shown: faces, cats, five categories of man-made objects, and nonsense pictures
 - What the scanner measured: the patterns of response in ventral temporal cortex for each viewed subjects
@@ -18,7 +18,7 @@ Created the GitHub repo, set up a Colab notebook, and emailed recommender.
 4. Train: teach with those some runs
 5. Test: test with that one hidden run
 
-## 01-12-2026
+## Day 03
 # Download the data
 - Installed nilearn in Colab. Got a pip "ERROR" about pandas 3.1.2 vs google-colab, but nilearn imported fine, so I ignored it.
 - Tried to mount Google Drive and got credential error (browser cookies). Skipped Drive instead and downloaded straight to Colab.
@@ -30,7 +30,7 @@ Created the GitHub repo, set up a Colab notebook, and emailed recommender.
 seconds per scan: 2.5
 - Confused about: nothing yet
 
-## 02-12-2026
+## Day 04
 # Load the labels and count them
 Before training this proves:
  1. Nothing is missing or odd. The counts match the plan.
@@ -45,7 +45,7 @@ From the output:
 _What does a robot that always guesses the same thing score?_
 With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40% of the time, which looks good but means nothing. We remove 'rest', so the 8 categories are equal and always guessing one is right **1 in 8 = 12.5%** of the time. That's the "luck level" the real result has to beat.
 
-## 03-12-2026
+## Day 05
 #  Look at the brain
 - Drew the ventral temporal mask over an average brain image. It sits low and toward the back of the brain. Saved as figures/mask_vt.png.
 - Voxel counts per mask:
@@ -59,7 +59,7 @@ With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40%
 - Caution: These two masks were picked using this same experiment's data, so using them to "prove" faces and houses are decoded is partly circular.
 - Confused about: nothing so far
 
-## 04-12-2026
+## Day 06,07
 # Turn scans into a table
 - Used NiftiMasker with the ventral temporal mask, per-run z-scoring and detrending
 - X_all shape: 1452, 464
@@ -68,6 +68,13 @@ With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40%
   A column: one voxel
 - Y: The answer for each scan
   groups: run number (needed on Day 8)
+
+## Day 08
+# Split by run
+- 12 folds.
+  Each: train on 11 runs (792 scans), test on 1 run (72 scans)
+- Printed output mached
+- Why random shuffle is unfair: The time-interval between 2 scans are too short. So both scans are almost identical. In a random shuffle the test scan would pass training by recognizing those copies. By hiding the whole run, all the (almost) matching scans are hidden too. Then the robot has to recognize the category pattern in order to pass the test; which shows the test measures real learning.
 
 
 
