@@ -76,5 +76,13 @@ With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40%
 - Printed output mached
 - Why random shuffle is unfair: The time-interval between 2 scans are too short. So both scans are almost identical. In a random shuffle the test scan would pass training by recognizing those copies. By hiding the whole run, all the (almost) matching scans are hidden too. Then the robot has to recognize the category pattern in order to pass the test; which shows the test measures real learning.
 
+## Day 09
+# Baseline
+- Dummy classifier (always guesses one category): baseline = 0.125
+- Expected chance = 1/8 = 0.125 
+- Why: After removing "rest" there are 8 categories, and in the study pile each category appears equally often (99 times), so there is no single most common one. The dummy ignores the brain data and just picks one category and guesses it every single time. In each exam run there are 72 scans (9 per category), so it is right on 9 out of 72 = 1 in 8 = 0.125 (12.5%)
+- Result: baseline = 0.125.
+  My real decoder has to beat this to show it learned something.
+
 
 
