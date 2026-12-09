@@ -1,17 +1,17 @@
-### Project notes
+# Project notes
 
 ## Day 01
 Created the GitHub repo, set up a Colab notebook, and emailed recommender.
 
 ## Day 02
-# Haxby paper 
+### Haxby paper 
 - What people were shown: faces, cats, five categories of man-made objects, and nonsense pictures
 - What the scanner measured: the patterns of response in ventral temporal cortex for each viewed subjects
 - Main claim in one sentence: representations of faces and objects in ventral temporal cortex are widely distributed and overlapping
 - Figure 3 (what I think it shows): the comparison of averaged brain activity in the even & odd runs for the response to face, house and chair, shoes; And finally the mean response for all 4 objects
 - One thing I didn't understand: naming each part across the ventral temporal cortex since each category produce different pattern of activity, the meaning for each color variations (the given scale)
 
-# Steps
+### Steps
 1. Load the data: brain scan + label
 2. Mask: focus on the particular part (ventral temporal cortex)
 3. Split by run: teach some runs & keep one run (as hidden) for exam
@@ -19,7 +19,7 @@ Created the GitHub repo, set up a Colab notebook, and emailed recommender.
 5. Test: test with that one hidden run
 
 ## Day 03
-# Download the data
+### Download the data
 - Installed nilearn in Colab. Got a pip "ERROR" about pandas 3.1.2 vs google-colab, but nilearn imported fine, so I ignored it.
 - Tried to mount Google Drive and got credential error (browser cookies). Skipped Drive instead and downloaded straight to Colab.
 - Downloaded Haxby data for subject 2 (person number 2 of 6): about 290 MB, took about 13 seconds.
@@ -31,7 +31,7 @@ seconds per scan: 2.5
 - Confused about: nothing yet
 
 ## Day 04
-# Load the labels and count them
+### Load the labels and count them
 Before training this proves:
  1. Nothing is missing or odd. The counts match the plan.
  2. It's balanced. A robot can't win by favouring one category. (in this, each category has exactly 108) 
@@ -46,7 +46,7 @@ _What does a robot that always guesses the same thing score?_
 With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40% of the time, which looks good but means nothing. We remove 'rest', so the 8 categories are equal and always guessing one is right **1 in 8 = 12.5%** of the time. That's the "luck level" the real result has to beat.
 
 ## Day 05
-#  Look at the brain
+###  Look at the brain
 - Drew the ventral temporal mask over an average brain image. It sits low and toward the back of the brain. Saved as figures/mask_vt.png.
 - Voxel counts per mask:
   * ventral temporal: 464 (matches the nilearn example page)
@@ -60,7 +60,7 @@ With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40%
 - Confused about: nothing so far
 
 ## Day 06,07
-# Turn scans into a table
+### Turn scans into a table
 - Used NiftiMasker with the ventral temporal mask, per-run z-scoring and detrending
 - X_all shape: 1452, 464
 - After removing rest: X shape 864, 464
@@ -70,14 +70,14 @@ With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40%
   groups: run number (needed on Day 8)
 
 ## Day 08
-# Split by run
+### Split by run
 - 12 folds.
   Each: train on 11 runs (792 scans), test on 1 run (72 scans)
 - Printed output mached
 - Why random shuffle is unfair: The time-interval between 2 scans are too short. So both scans are almost identical. In a random shuffle the test scan would pass training by recognizing those copies. By hiding the whole run, all the (almost) matching scans are hidden too. Then the robot has to recognize the category pattern in order to pass the test; which shows the test measures real learning.
 
 ## Day 09
-# Baseline
+### Baseline
 - Dummy classifier (always guesses one category): baseline = 0.125
 - Expected chance = 1/8 = 0.125 
 - Why: After removing "rest" there are 8 categories, and in the study pile each category appears equally often (99 times), so there is no single most common one. The dummy ignores the brain data and just picks one category and guesses it every single time. In each exam run there are 72 scans (9 per category), so it is right on 9 out of 72 = 1 in 8 = 0.125 (12.5%)
@@ -85,7 +85,7 @@ With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40%
   My real decoder has to beat this to show it learned something.
 
 ## Day 10
-# First real decoder
+### First real decoder
 - What I did :
 Trained my first real decoder to guess what category a person was looking at (face, house, cat, bottle, scissors, shoe, chair, or a scrambled picture), using only their bran scan. 
 Used a Linear Support Vector Machine(LinearSVM with C=0.01), a simple model that draws straight boundaries between categories. The data comes from subject 2 of the Haxby dataset, and I only used the 464 voxels in the ventral temporal cortex mask.
