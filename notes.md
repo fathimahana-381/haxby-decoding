@@ -84,5 +84,36 @@ With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40%
 - Result: baseline = 0.125.
   My real decoder has to beat this to show it learned something.
 
+## Day 10
+# First real decoder
+- What I did :
+Trained my first real decoder to guess what category a person was looking at (face, house, cat, bottle, scissors, shoe, chair, or a scrambled picture), using only their bran scan. 
+Used a Linear Support Vector Machine(LinearSVM with C=0.01), a simple model that draws straight boundaries between categories. The data comes from subject 2 of the Haxby dataset, and I only used the 464 voxels in the ventral temporal cortex mask.
+
+- How  tested it fairly :
+Split the data by run. There are 12 runs, so trained the model on 11 runs and tested it on the 1 run it had never seen, then repeated this 12 times so every run was the test once.
+This matters because scans taken seconds apart look almost the same, and a random split would let the model cheat.
+
+- Results :
+The 12 scores (one per test run) were - 0.72 0.64 0.65 0.71 0.76 0.79 0.71 0.62 0.86 0.68 0.72 0.67
+
+Mean accuracy: 0.712 (about 71%)
+Standard deviation: 0.065 (the scores moved around by about 6 points)
+Chance level: 0.125 (12.5%), because there are 8 categories
+Lowest score: 0.62 (run 7); Highest score: 0.86 (run 8)
+
+- What this means :
+The model got about 71% of the test scans right, which is almost 6 times better than guessing (0.712/0.125 = 5.7). It beat the Day 9 baseline n all 12 test runs, so this isn't one lucky run. It's also not near 12.5% or above 95%, so there isn't an obvious bug or cheating.
+
+- What I can't say yet :
+Haven't shown this is statistically significant. (Do a permutation test)
+This is only one person. (Try it on other subjects)
+Haven't tuned anything. Since these are the first-try results, keeping them as they are.
+
+- Didn't get a "failed to converge" warning.
+- Confused about - Need a little bit explanation on numbers and runs
+
+
+
 
 
