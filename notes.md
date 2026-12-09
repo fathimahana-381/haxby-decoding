@@ -111,7 +111,7 @@ This is only one person. (Try it on other subjects)
 Haven't tuned anything. Since these are the first-try results, keeping them as they are.
 
 - Didn't get a "failed to converge" warning.
-- Confused about - Need a little bit explanation on numbers and runs
+- Confused about - Need an explanation on numbers and runs
 
 
 
