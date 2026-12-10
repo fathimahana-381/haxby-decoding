@@ -113,6 +113,30 @@ Haven't tuned anything. Since these are the first-try results, keeping them as t
 - Didn't get a "failed to converge" warning.
 - Confused about - Need an explanation on numbers and runs
 
+## Day 11
+### Identifying the keakage
+- What I did :
+Ran the same decoder (LinearSVC, C=0.01) on the same data in two different ways to see how much the way I split the data change the score.
+1. The wrong way: A random split. Mixed up all the scans, cut then into 5 piles
+   (shuffled, with the categories balanced), and trained on 4 piles while testing on 1,
+   five times.
+2. The right way: A split by run, as on Day 10. Trained on 11 runs and tested on the 1
+   run the model had never seen, 12 times.
+
+- My results :
+* Random split (5-fold, shuffled): 0.819
+* Split by run (12-fold): 0.712
+* Chance level: 0.125
+* Difference: 0.097; The random split came out higher than the split by run
+
+- Why this happens :
+Scans taken a few seconds apart look almost identical, because the person is looking at the same category for a short stretch of time. With a random split, some of those near-copies land in the study pile and some in the test pile. The model can then recognize a copy it has already seen instead of learning what the category looks like, so the score looks better than it really is. Splitting by run keeps all the copies from one run together, so the model is tested on scans it has truly never seen. This is the reason for trusting 0.712 and not the random-split number.
+
+- What I'm taking from this :
+Split the data can change the accuracy a lot, so throughout this project I'll split by run and report the split-by-run number.
+
+- Figure saved as figures/leakage.png
+
 
 
 
