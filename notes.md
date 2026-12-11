@@ -3,13 +3,21 @@
 ## Day 01
 Created the GitHub repo, set up a Colab notebook, and emailed recommender.
 
-## Day 02
-### Haxby paper 
-- What people were shown: faces, cats, five categories of man-made objects, and nonsense pictures
-- What the scanner measured: the patterns of response in ventral temporal cortex for each viewed subjects
-- Main claim in one sentence: representations of faces and objects in ventral temporal cortex are widely distributed and overlapping
-- Figure 3 (what I think it shows): the comparison of averaged brain activity in the even & odd runs for the response to face, house and chair, shoes; And finally the mean response for all 4 objects
-- One thing I didn't understand: naming each part across the ventral temporal cortex since each category produce different pattern of activity, the meaning for each color variations (the given scale)
+## Day 02 : Haxby paper 
+### What people were shown: 
+faces, cats, five categories of man-made objects, and nonsense pictures
+
+### What the scanner measured: 
+The patterns of response in ventral temporal cortex for each viewed subjects
+
+### Main claim in one sentence: 
+Representations of faces and objects in ventral temporal cortex are widely distributed and overlapping
+
+### Figure 3 (what I think it shows): 
+The comparison of averaged brain activity in the even & odd runs for the response to face, house and chair, shoes; And finally the mean response for all 4 objects
+
+### One thing I didn't understand: 
+Naming each part across the ventral temporal cortex since each category produce different pattern of activity, the meaning for each color variations (the given scale)
 
 ### Steps
 1. Load the data: brain scan + label
@@ -18,8 +26,7 @@ Created the GitHub repo, set up a Colab notebook, and emailed recommender.
 4. Train: teach with those some runs
 5. Test: test with that one hidden run
 
-## Day 03
-### Download the data
+## Day 03 : Download the data
 - Installed nilearn in Colab. Got a pip "ERROR" about pandas 3.1.2 vs google-colab, but nilearn imported fine, so I ignored it.
 - Tried to mount Google Drive and got credential error (browser cookies). Skipped Drive instead and downloaded straight to Colab.
 - Downloaded Haxby data for subject 2 (person number 2 of 6): about 290 MB, took about 13 seconds.
@@ -30,14 +37,13 @@ Created the GitHub repo, set up a Colab notebook, and emailed recommender.
 seconds per scan: 2.5
 - Confused about: nothing yet
 
-## Day 04
-### Load the labels and count them
-Before training this proves:
+## Day 04 : Load the labels and count them
+### Before training this proves:
  1. Nothing is missing or odd. The counts match the plan.
  2. It's balanced. A robot can't win by favouring one category. (in this, each category has exactly 108) 
- 3. Every run contains every category. So when you hide one run for the exam, the robot      is tested on all 8 categories.
+ 3. Every run contains every category. So when you hide one run for the exam, the robot is tested on all 8 categories.
 
-From the output:
+### From the output:
 - 1,452 scans
 - 12 runs (0 to 11)
 - 8 categories(each has 108 scans per run) + rest (588 scans per run)
@@ -45,10 +51,9 @@ From the output:
 _What does a robot that always guesses the same thing score?_
 With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40% of the time, which looks good but means nothing. We remove 'rest', so the 8 categories are equal and always guessing one is right **1 in 8 = 12.5%** of the time. That's the "luck level" the real result has to beat.
 
-## Day 05
-###  Look at the brain
+## Day 05: Look at the brain
 - Drew the ventral temporal mask over an average brain image. It sits low and toward the back of the brain. Saved as figures/mask_vt.png.
-- Voxel counts per mask:
+### Voxel counts per mask:
   * ventral temporal: 464 (matches the nilearn example page)
   * face: 30
   * face (little): 09
@@ -56,11 +61,12 @@ With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40%
   * house (little): 48
 - Face mask = brain area that responded more to face in this experiment.
   House mask = area that responded more to houses.
+  
 - Caution: These two masks were picked using this same experiment's data, so using them to "prove" faces and houses are decoded is partly circular.
+  
 - Confused about: nothing so far
 
-## Day 06,07
-### Turn scans into a table
+## Day 06,07 : Turn scans into a table
 - Used NiftiMasker with the ventral temporal mask, per-run z-scoring and detrending
 - X_all shape: 1452, 464
 - After removing rest: X shape 864, 464
@@ -69,32 +75,32 @@ With 'rest' included, always guessing 'rest' would be right 588 ÷ 1,452 ≈ 40%
 - Y: The answer for each scan
   groups: run number (needed on Day 8)
 
-## Day 08
-### Split by run
+## Day 08 : Split by run
 - 12 folds.
   Each: train on 11 runs (792 scans), test on 1 run (72 scans)
 - Printed output mached
-- Why random shuffle is unfair: The time-interval between 2 scans are too short. So both scans are almost identical. In a random shuffle the test scan would pass training by recognizing those copies. By hiding the whole run, all the (almost) matching scans are hidden too. Then the robot has to recognize the category pattern in order to pass the test; which shows the test measures real learning.
+### Why random shuffle is unfair: 
+The time-interval between 2 scans are too short. So both scans are almost identical. In a random shuffle the test scan would pass training by recognizing those copies. By hiding the whole run, all the (almost) matching scans are hidden too. Then the robot has to recognize the category pattern in order to pass the test; which shows the test measures real learning.
 
-## Day 09
-### Baseline
+## Day 09 : Baseline
 - Dummy classifier (always guesses one category): baseline = 0.125
 - Expected chance = 1/8 = 0.125 
-- Why: After removing "rest" there are 8 categories, and in the study pile each category appears equally often (99 times), so there is no single most common one. The dummy ignores the brain data and just picks one category and guesses it every single time. In each exam run there are 72 scans (9 per category), so it is right on 9 out of 72 = 1 in 8 = 0.125 (12.5%)
-- Result: baseline = 0.125.
-  My real decoder has to beat this to show it learned something.
+### Why: 
+After removing "rest" there are 8 categories, and in the study pile each category appears equally often (99 times), so there is no single most common one. The dummy ignores the brain data and just picks one category and guesses it every single time. In each exam run there are 72 scans (9 per category), so it is right on 9 out of 72 = 1 in 8 = 0.125 (12.5%)
+### Result: 
+baseline = 0.125.
+My real decoder has to beat this to show it learned something.
 
-## Day 10
-### First real decoder
-- What I did :
+## Day 10 : First real decoder
+### What I did :
 Trained my first real decoder to guess what category a person was looking at (face, house, cat, bottle, scissors, shoe, chair, or a scrambled picture), using only their bran scan. 
 Used a Linear Support Vector Machine(LinearSVM with C=0.01), a simple model that draws straight boundaries between categories. The data comes from subject 2 of the Haxby dataset, and I only used the 464 voxels in the ventral temporal cortex mask.
 
-- How  tested it fairly :
+### How  tested it fairly :
 Split the data by run. There are 12 runs, so trained the model on 11 runs and tested it on the 1 run it had never seen, then repeated this 12 times so every run was the test once.
 This matters because scans taken seconds apart look almost the same, and a random split would let the model cheat.
 
-- Results :
+### Results :
 The 12 scores (one per test run) were - 0.72 0.64 0.65 0.71 0.76 0.79 0.71 0.62 0.86 0.68 0.72 0.67
 
 Mean accuracy: 0.712 (about 71%)
@@ -102,10 +108,10 @@ Standard deviation: 0.065 (the scores moved around by about 6 points)
 Chance level: 0.125 (12.5%), because there are 8 categories
 Lowest score: 0.62 (run 7); Highest score: 0.86 (run 8)
 
-- What this means :
+### What this means :
 The model got about 71% of the test scans right, which is almost 6 times better than guessing (0.712/0.125 = 5.7). It beat the Day 9 baseline n all 12 test runs, so this isn't one lucky run. It's also not near 12.5% or above 95%, so there isn't an obvious bug or cheating.
 
-- What I can't say yet :
+### What I can't say yet :
 Haven't shown this is statistically significant. (Do a permutation test)
 This is only one person. (Try it on other subjects)
 Haven't tuned anything. Since these are the first-try results, keeping them as they are.
@@ -113,9 +119,8 @@ Haven't tuned anything. Since these are the first-try results, keeping them as t
 - Didn't get a "failed to converge" warning.
 - Confused about - Need an explanation on numbers and runs
 
-## Day 11
-### Identifying the keakage
-- What I did :
+## Day 11 : Identifying the leakage
+### What I did :
 Ran the same decoder (LinearSVC, C=0.01) on the same data in two different ways to see how much the way I split the data change the score.
 1. The wrong way: A random split. Mixed up all the scans, cut then into 5 piles
    (shuffled, with the categories balanced), and trained on 4 piles while testing on 1,
@@ -123,46 +128,45 @@ Ran the same decoder (LinearSVC, C=0.01) on the same data in two different ways 
 2. The right way: A split by run, as on Day 10. Trained on 11 runs and tested on the 1
    run the model had never seen, 12 times.
 
-- My results :
+### My results :
 * Random split (5-fold, shuffled): 0.819
 * Split by run (12-fold): 0.712
 * Chance level: 0.125
 * Difference: 0.097; The random split came out higher than the split by run
 
-- Why this happens :
+### Why this happens :
 Scans taken a few seconds apart look almost identical, because the person is looking at the same category for a short stretch of time. With a random split, some of those near-copies land in the study pile and some in the test pile. The model can then recognize a copy it has already seen instead of learning what the category looks like, so the score looks better than it really is. Splitting by run keeps all the copies from one run together, so the model is tested on scans it has truly never seen. This is the reason for trusting 0.712 and not the random-split number.
 
-- What I'm taking from this :
+### What I'm taking from this :
 Split the data can change the accuracy a lot, so throughout this project I'll split by run and report the split-by-run number.
 
 - Figure saved as figures/leakage.png
 
-## Day 12
-### Permutation test (Is my result just luck?)
-- What I did :
+## Day 12 : Permutation test (Is my result just luck?)
+### What I did :
 Wanted to check that 71% accuracy wasn't just luck. So ran a permutation test.
 Shuffled the answers (the category labels) inside each run, which breaks the link between the brain scan and what the person was actually looking at.
 Then ran the same model and the same split-by-run test on the shuffled answers.
 Repeated this 20 times to see what scores pure luck can produce.
 
-- What I got :
+### What I got :
 Real score - 0.712
 Shuffled scores, average - 0.121 (expected about 0.125)
 Shuffled scores, highest - 0.145
 p-value - 0.047619047619047616
 
-- What this means :
+### What this means :
 Luck alone never came alone to my real score. The best shuffled run got 0.145, and my real score was 0.712. 
 In the histogram, the shuffled scores are bunched near 0.125 and my real score is far to the right. So I don't this the 71% is just luck.
 
-- Things I should be careful about :
+### Things I should be careful about :
 The smallest p-value I can get with 20 shuffles is 0.048. My p-value hit that limit,
 which means none of the 20 shuffles beat my real score. To report a smaller p-value, I would need more shuffle (100 would give about 0.0099)
 This only shows my result is above chance for this one person (subject 2). It
 doesn't show the result for other people.
 It also doesn't show which part of the brain pattern the model is using.
 
-- Figure :
+### Figure :
 figures/permutation.png - histogram of shuffled scores with ,y real score as a red line [saved]
 
 
