@@ -167,7 +167,7 @@ doesn't show the result for other people.
 It also doesn't show which part of the brain pattern the model is using.
 
 ### Figure :
-figures/permutation.png - histogram of shuffled scores with ,y real score as a red line [saved]
+figures/permutation.png - histogram of shuffled scores with m,y real score as a red line [saved]
 
 
 
