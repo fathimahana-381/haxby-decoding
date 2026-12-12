@@ -177,6 +177,7 @@ For the main result used C = 0.01, which chose on Day 10 before setting anything
 
 ### What I got 
 |   C    |    mean accuracy   |
+| ------ | ------------------ |
 | 0.0001 |        0.705       |
 | 0.001  |        0.749       |
 |  0.01  | 0.712(matches D-10)|
