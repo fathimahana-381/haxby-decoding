@@ -199,5 +199,14 @@ A proper way to tune it (nested cross-validation) is something I might try later
 
 - None of the C value give a "failed to converge" warning.
 
+## Day 14 : Checkpoint
+- Restarted and ran the whole decoder notebook from the top. No errors so far.
+- Numbers matched my earlier notes
+- Added a results table to the README
+- Committed notebook, figures and README to GitHub
+- Recommender status: Done
+- Confused me most so far:
+  1. Need more practice with technical terms and their usage (not particularly in this project but the overall implementation about them)
+
 
 
