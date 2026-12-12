@@ -47,6 +47,16 @@ I use the ventral temporal mask (464 voxels)
 Notebook: notebooks/01_explore.ipynb
 
 ## Results so far (Subject 2, ventral temporal cortex, 8 categories)
+| Experiment | Accuracy | Notes |
+| ---------- | -------- | ----- |
+| Chance level | 0.125 | 1 in 8 categories |
+|Baseline (Always guess one category) | 0.125 | Dummy classifier, split by run |
+| Linear SVM, split by run | 0.125(std 0.065) | Main result, C = 0.01 |
+| Linear SVM, random split | 0.819 | Inflated by leakage (not a fair test) |
+| Shuffled labels (20 shuffles), mean | 0.121 | Max 0.145; p = 0.048 |
+
+Main result: The model scored about 71% against 12.5% chance. A random split gave 0.819, which is higher because neighboring scans leak information. See figures/ for the leakage and permutation plots.
+
 
 
 
