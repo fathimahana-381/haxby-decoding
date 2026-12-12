@@ -169,7 +169,34 @@ It also doesn't show which part of the brain pattern the model is using.
 ### Figure :
 figures/permutation.png - histogram of shuffled scores with m,y real score as a red line [saved]
 
+## Day 13 : Does the setting C matter?
+### What I did?
+C is a setting of the SVM(Support Vector Mechanism) the controls how strict it is while learning.
+A small C is gentle & a large C is strict.
+For the main result used C = 0.01, which chose on Day 10 before setting anything. But to see how much the accuracy changes If the model use a different C, re-ran the same decoder (same split by run) with 5 values: 0.0001, 0.001, 0.01, 0.1, and 1
 
+### What I got 
+|   C    |    mean accuracy   |
+| 0.0001 |        0.705       |
+| 0.001  |        0.749       |
+|  0.01  | 0.712(matches D-10)|
+|  0.1   |        0.678       |
+|   1    |        0.678       |
+
+Chance level is 0.125
+
+### What level is 0.125
+All 2 values are far above chance, so the main finding doesn't depend on C.
+The exact accuracy does change a bit, by about 0.07 from the lowest (0.678) to the highest (0.749). It was highest at C = 0.001 and lower when C was very small or large, which fits the idea that a model that is too gentle can underlearn and one that is too strict can overfit.
+C = 0.01 and C = 1 gave exactly the same score, which probably means the model had already fitted the training data as tightly as it could.
+The difference between 0.001 and my main result (0.749-0.712=0.037) is only a bit bigger than the noise expected, so I don't want to read too much into it.
+
+### Being honest about this
+The best score here was 0.794 at 0.001. But still keeping C = 0.01 (0.712) as the main result.
+If I picked the best C now, I'd be choosing it using the same test runs I'm scoring on, which would make my number a bit too optimistic. So this is exploration only, and I did not tune C on test data.
+A proper way to tune it (nested cross-validation) is something I might try later.
+
+- None of the C value give a "failed to converge" warning.
 
 
 
