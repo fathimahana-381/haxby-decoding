@@ -208,5 +208,34 @@ A proper way to tune it (nested cross-validation) is something I might try later
 - Confused me most so far:
   1. Need more practice with technical terms and their usage (not particularly in this project but the overall implementation about them)
 
+## Day 15 : Confusion Matrix
+### What I did
+71.2% isn't just luck (checked that with the permutation test), but one number doesn't tell which categories the robot gets right and which it mixes up.
+So made a confusion matrix. For every scan, collected the robot's guess. Each guess came from a model that never saw that scan's run. Then drew a grid of true category against guessed category.
+- Data: Haxby dataset, subject 2
+- Mask: ventral temporal cortex (464 voxels)
+- Model: linear SVM (C = 0.01), Split by run
+
+### What I saw
+- Easiest category: house (0.94)
+- Hardest category: scissors (0.44). That's still about 3.5 times chance (0.125)
+- Biggest mix-ups: chair guessed as scissors (0.18) and bottle guessed as scissors (0.18). Close behind were shoe guessed as bottle (0.17), bottle guessed as shoe (0.16) and scissors guessed as shoe (0.15).
+- The four small objects (bottle 0.55, chair 0.64, scissors 0.44, shoe 0.67) had the lowest scores. Their mistakes mostly landed on each other.
+- Scrambledpix (0.83), cat and face (0.81) came out the same.
+- The overall accuracy from the check line was about 0.712, the same as Day 10
+- Some boxes show 0. That means non of that category's 108 scans were ever guessed as that column.
+  Ex: the house row has five 0s, so no house scan was called a bottle, chair, face, scissors or shoe. A box showing 0.0093 means exactly 1 scan.
+
+### What I think it means
+My guesses-
+- Scissors could be the hardest because they're thin and look different from picture to picture, and the robot may mx them up with other small objects. The scissors row also has mistakes spread across almost every column, so the robot doesn't seem to have a clear scissor patterns.
+ This matches what I expected before looking.
+- House might be the easiest because it's a place and not a single object, and the brain may treat places differently. I'm still not sure about this.
+- I was surprised that scrambled pictures (which aren't real objects) were decoded as well as faces and cats. Maybe they look very different from everything else. And this is onlh a guess.
+
+### What I'm not sure about
+- This is only one person (subject 2). Another person's matrix might look different, so can't say this holds for everyone.
+- Each category has only 108 scans, so box is only accurate to about 0.04. The mix-ups of 0.15 to 0.18 are well above the background (most boxes are below 0.06), but can't say which of them is truly the biggest, since they're so close. The same goes for scrambledpix (0.83) against cat and face (0.81).
+- I don't know yet whether the mix-ups happen because the objects look alike or because of something else.
 
 
