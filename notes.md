@@ -242,9 +242,44 @@ My guesses-
 - Decoding ≠ Causation (Reading Thoughts ≠ Making Thoughts Happen) : Just because LinearSVC robot can read a brain scan and guess "face" with 71.2% accuracy doesn't mean those 464 voxels cause the person to see a face. Decoding tells you **information is present** in a brain area, not what _causes_ the behavior.
 - Distributed Coding (Patterns Across the Crowd, Not One "Face Spot") : Information isn't locked inside a single tiny "face cube" or "chair cube". Instead, it is spread out across **overlapping patterns** of many voxel working together (just like Haxby et al. 2001 showed).
 - Low-Level Visual Features (Shapes & Edges Matter too) : The classifier doesn't just read deep, fancy "meaning" or object names—it also picks up basic visual ingredients like **edges, brightness/contrast, textures, and where thing sit in space**.
-That's why even scrambledpix still gets decoded around 83% of the time. A robot can tell a choppy, high-contrast pattern apart from a smooth pattern even when there's no real object to recognze.
+That's why even scrambledpix still gets decoded around 83% of the time. A robot can tell a choppy, high-contrast pattern apart from a smooth pattern even when there's no real object to recognize.
 
+## Day 16 : Accuracy per category
+### What I did
+The confusion matrix is a grid with 64 boxes, which is hard to scan. So took the diagonal of the grid (how often the model guessed each category correctly), which gives one number per category, and drew them as a bar chart, sorted from hardest to easiest. Added a dashed line at chance (0.125). This is the same information as Day 15, just easier to compare at a glance.
+- Data: Haxby dataset, subject 2
+- Mask: ventral temporal cortex (464 voxels)
+- Model: linear SVM (C = 0.01), split by run
 
+### What I saw
+- The easiest category (longest bar): house (0.94)
+- the hardest category (shortest bar): scissors (0.44)
+  This is about 3.5 times higher than the chance (0.125), so even the shortest bar is far from guessing.
+- the bars fall into 2 groups.
+  1. the 4 small man-made objects (scissors-0.44, bottle-0.55, chair-0.64, shoe-0.67) with shorter bars
+  2. others (cat-0.81, face-0.81, scrambledpix-0.83, house-0.94) with longer bars
+- There's a clear gap between the groups (0.67 to 0.81)
+- Cat, face and scrambledpix (0.81 to 0.83) are about the same
+- The average of the 8 bars is about 0.71. This matches the 0.712 from Day 10. That's expected, because every category has the same number of scans (108).
+
+### What I think it means
+These are guesses.
+- The four man-made objects might have lower accuracy because their brain patterns look similar to each other, so the model mixes them up. This fits the confusion matrix from Day 15, where their mistakes mostly landed on each other. All four of them are in the lower group, so my idea fits that, but it doesn't prove it
+- The longest bars (house, scrambledpx, cats, face) are very different kinds of pictures from each other (a place, a scrambled image, an animal, a face), so their brain patterns may be easier to tell apart.
+
+### What I'm not sure about
+- Each category only has 108 scans, so each bar is only accurate to about
+  plus or minus 0.04. That means I shouldn't call cat, face and
+  scrambledpix different from each other. The gap between the two groups is
+  much bigger than that, so I think it's real.
+- This is only subject 2. I don't know yet if other people look the same.
+  Every brain is a bit different, so the exact numbers may change, but I
+  can't say how much. I'll check with other subjects on Days 19 and 20.
+- I'm not sure why the man-made objects are harder. Their patterns might
+  look alike, but I haven't tested that.
+
+### Figure
+figures/per_category.png [not saved yet]
 
 
 
