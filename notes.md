@@ -238,4 +238,21 @@ My guesses-
 - Each category has only 108 scans, so box is only accurate to about 0.04. The mix-ups of 0.15 to 0.18 are well above the background (most boxes are below 0.06), but can't say which of them is truly the biggest, since they're so close. The same goes for scrambledpix (0.83) against cat and face (0.81).
 - I don't know yet whether the mix-ups happen because the objects look alike or because of something else.
 
+### quick scientific takeaways
+- Decoding ≠ Causation (Reading Thoughts ≠ Making Thoughts Happen) : Just because LinearSVC robot can read a brain scan and guess "face" with 71.2% accuracy doesn't mean those 464 voxels cause the person to see a face. Decoding tells you **information is present** in a brain area, not what _causes_ the behavior.
+- Distributed Coding (Patterns Across the Crowd, Not One "Face Spot") : Information isn't locked inside a single tiny "face cube" or "chair cube". Instead, it is spread out across **overlapping patterns** of many voxel working together (just like Haxby et al. 2001 showed).
+- Low-Level Visual Features (Shapes & Edges Matter too) : The classifier doesn't just read deep, fancy "meaning" or object names—it also picks up basic visual ingredients like **edges, brightness/contrast, textures, and where thing sit in space**.
+That's why even scrambledpix still gets decoded around 83% of the time. A robot can tell a choppy, high-contrast pattern apart from a smooth pattern even when there's no real object to recognze.
+
+
+
+
+
+
+
+
+
+
+
+
 
