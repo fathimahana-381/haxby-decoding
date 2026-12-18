@@ -281,6 +281,41 @@ These are guesses.
 ### Figure
 figures/per_category.png [saved]
 
+## Day 17 : Comparing brain regions
+### What I did
+Wanted to see which part of the brain gives the robot the most information about the category. So, ran the same decoder with four different masks (stencils) and compared the scores.
+- Same for all four: Haxby subject 2, linear SVM (C=0.01), split by run (12 tries), 8 categories
+- Different: Only the mask
+- Masks: ventral temporal, face-responsive, house-responsive, whole brain
+
+The dataset's own whole-brain mask file wouldn't load (it was a 7 KB web page, not a real mask, even after downloading again). So I built a whole-brain mask automatically from the scan with compute_epi_mask. It is not the dataset's official mask.
+
+### What I saw
+| Region | Voxels | Accuracy |
+| Ventral temporal | 464 | 0.712 |
+| Face-responsive | 30 | 0.374 |
+| House-responsive | 118 | 0.559 |
+| Whole-brain (own mask) | 24,083 | 0.566 |
+
+- Chance is 0.125, and all four are above it.
+- Ventral temporal scored highest. The gap to the others is 0.15 or more.
+- Whole brain (0.566) and house-responsive (0.599) are about the same.
+- The face-responsive mask has only 30 voxels and the lowest score (0.347), which is still about 2.8 times chance.
+
+### What I think it means
+These are guesses.
+- Ventral temporal being the best fits what I learned from Kanwisher's lectures, that this part of the brain deals with object categories.
+- The whole brain has about 50 times more voxels but scored lower. Maybe most of these voxels are just noise for this task, and robot only has 864 scans to learn from, so the useful signal gets lost.
+- The face mask might score low just because it only has 30 voxels, not because face areas matter less.
+- Even the small masks decoded all 8 categories well above chance. That fits the idea from the Haxby paper that category information is spread out over many voxels, but I can't prove that from this.
+
+### What I'm not sure about
+- The face and house masks were picked using this same experiment, so they are partly circular. I can't say they prove anything on their own.
+- The regions have very different sizes, so the comparison isn't fully fair. I also used the same C (0.01) for all of them without tuning it.
+- Differences smaller than about 0.03 could be noise, and I haven't run a permutation test for each region.
+- My whole0bran mask isn't the official one, so another mask might give a different score.
+- This is only one person (subject 2)
+
 
 
 
