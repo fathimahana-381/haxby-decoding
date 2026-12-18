@@ -279,7 +279,7 @@ These are guesses.
   look alike, but I haven't tested that.
 
 ### Figure
-figures/per_category.png [not saved yet]
+figures/per_category.png [saved]
 
 
 
