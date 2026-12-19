@@ -291,11 +291,12 @@ Wanted to see which part of the brain gives the robot the most information about
 The dataset's own whole-brain mask file wouldn't load (it was a 7 KB web page, not a real mask, even after downloading again). So I built a whole-brain mask automatically from the scan with compute_epi_mask. It is not the dataset's official mask.
 
 ### What I saw
-| Region | Voxels | Accuracy |
-| Ventral temporal | 464 | 0.712 |
-| Face-responsive | 30 | 0.374 |
-| House-responsive | 118 | 0.559 |
-| Whole-brain (own mask) | 24,083 | 0.566 |
+|          Region        | Voxels | Accuracy |
+| ---------------------- | ------ | -------- |
+|    Ventral temporal    |   464  |   0.712  |
+|     Face-responsive    |   30   |   0.374  |
+|    House-responsive    |   118  |   0.559  |
+| Whole-brain (own mask) | 24,083 |   0.566  |
 
 - Chance is 0.125, and all four are above it.
 - Ventral temporal scored highest. The gap to the others is 0.15 or more.
