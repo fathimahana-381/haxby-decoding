@@ -326,8 +326,8 @@ These are guesses.
 - second robot: logistic regression average = 0.723, SVM average = 0.712.
   The difference is 0.011, which is smaller than the noise (about 0.03), so I'd call them the same.
 - face vs house: The average = 1.0, with chance at 0.5.
-- Fold scores for face vs. house:
-- Shuffled-label check for face vs house: 
+- Fold scores for face vs. house: all 1.0
+- Shuffled-label check for face vs house: 0.468 
 
 ### What I think it means 
 These are guesses.
@@ -338,6 +338,7 @@ These are guesses.
 
 ### What I'm not sure about
 - C = 0.01 doesn't mean the same strictness for both robots, and I didn't tune either one
+- A perfect score is rare, so I doubled-checked it with the fold scores and a shuffled-label test.
 - Each exam in the face-vs-house test only has 18 scans (9 faces and 9 houses), so the score of a single fold can jump around a lot.
 - This is only one person (subject 2) and only the ventral temporal mask.
 
