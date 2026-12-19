@@ -316,6 +316,31 @@ These are guesses.
 - My whole0bran mask isn't the official one, so another mask might give a different score.
 - This is only one person (subject 2)
 
+## Day 18 : Second Classifier
+### What I did
+1. Second robot: Re-ran the decoder with logistic regression instead of the SVM. Everything else was the same: Haxby subject 2, ventral temporal mask, split by run, the same exam.
+2. Face vs. house: Used the face and house scans and asked a simpler question: Was this scan a face or a house? I used the SVM, and the chance level here is 0.5, not 0.125
+
+### What I saw
+- second robot: logistic regression average = 0.723, SVM average = 0.712.
+  The difference is 0.011, which is smaller than the noise (about 0.03), so I'd call them the same.
+- face vs house: The average = 1.0, with chance at 0.5.
+- Fold scores for face vs. house:
+- Shuffled-label check for face vs house: 
+
+### What I think it means 
+These are guesses.
+- I was surprised that two different robots gave almost the same answer. But both linear, which means both draw straight boundaries, so on the same data with the same split I should expect similar results. This suggests my 71% isn't just a quirk of the SVM. But it isn't independent proof, because it's the same data and the same split.
+- Face vs house at 1.0 fits my Day 15 grid, where only 1 of 108 face scans was called a house and no house scan was called a face.
+- I can't compare 1.0 with 0.712. The face-vs-house question is much easier (2 choices, chance 0.5) than the 8-way question (chance 0.125).
+- Faces and houses might be easy to separate because the ventral temporal region has areas that respond to each one (the face and house areas n Figure 1 of the Haxby paper). But it could also be because the pictures just look very different. I don't know which.
+
+### What I'm not sure about
+- C = 0.01 doesn't mean the same strictness for both robots, and I didn't tune either one
+- Each exam in the face-vs-house test only has 18 scans (9 faces and 9 houses), so the score of a single fold can jump around a lot.
+- This is only one person (subject 2) and only the ventral temporal mask.
+
+
 
 
 
