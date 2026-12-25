@@ -153,21 +153,21 @@ Repeated this 20 times to see what scores pure luck can produce.
 Real score - 0.712
 Shuffled scores, average - 0.121 (expected about 0.125)
 Shuffled scores, highest - 0.145
-p-value - 0.047619047619047616
+p-value - 0.047619047619047616 (0.0476)
 
 ### What this means :
-Luck alone never came alone to my real score. The best shuffled run got 0.145, and my real score was 0.712. 
-In the histogram, the shuffled scores are bunched near 0.125 and my real score is far to the right. So I don't this the 71% is just luck.
+Luck alone never came close to my real score. The best shuffled attempt got 0.145, and my real score was 0.712. 
+In the histogram, the shuffled scores are bunched near 0.125 and my real score is far to the right. So I don't think the 71% is just luck.
 
 ### Things I should be careful about :
 The smallest p-value I can get with 20 shuffles is 0.048. My p-value hit that limit,
-which means none of the 20 shuffles beat my real score. To report a smaller p-value, I would need more shuffle (100 would give about 0.0099)
+which means none of the 20 shuffles beat my real score. To report a smaller p-value, I would need more shuffles (100 would give about 0.0099)
 This only shows my result is above chance for this one person (subject 2). It
 doesn't show the result for other people.
 It also doesn't show which part of the brain pattern the model is using.
 
 ### Figure :
-figures/permutation.png - histogram of shuffled scores with m,y real score as a red line [saved]
+figures/permutation.png - histogram of shuffled scores with my real score as a red line [saved]
 
 ## Day 13 : Does the setting C matter?
 ### What I did?
