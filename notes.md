@@ -372,6 +372,8 @@ These are guesses.
 4. What I would do next: finish the one-page summary and my application, then try more subjects and compare the brain patterns with a neural network.
 5. What I don't understand yet: why scissors were the hardest category, whether face vs house is decoded from the category itself or just because the pictures look very different, and how to tune C properly without peeking at the test data.
 
-### Confused about: need clarification on importing the own data.
+### Confused about
+- need clarification on importing the own data.
 
-#### NOTE: I used Claude for guidance on this project. Where it gave me code, wording;  tried to understand it before using it.
+#### NOTE:
+I used Claude for guidance on this project. Where it gave me code, wording;  tried to understand it before using it.
