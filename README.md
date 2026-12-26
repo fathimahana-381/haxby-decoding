@@ -74,6 +74,9 @@ Saved in `figures/`: `leakage.png`, `permutation.png`, `C_values_accuracy.png`, 
 ## Status and next steps
 Version v0.1 (December 2026). Next: repeat the analysis on more subjects, compare brain patterns with the layers of a pretrained image network (representational similarity analysis), and use nested cross-validation to tune C properly.
 
+# How I made this
+I did this project my self, as a learning exercise, and I used Claude (an AI assistant made by Anthropic) as a mentor throughout. Claude helped me plan the project, explained concepts, suggested code, helped me debug errors, and gave feedback on my notes and README. I ran all the code in Google Colab myself, checked the numbers against my own notebook output, and wrote my notes in my words. The choice of the project, the results, and the conclusions are mine, but the code structure and parts of the wording came with Claude's help.
+
 ## Credits
 - Haxby, J. V., et al. (2001). Distributed and overlapping representations of faces and objects in ventral temporal cortex. *Science*, 293, 2425–2430.
 - Data loading and masking with [nilearn](https://nilearn.github.io).
