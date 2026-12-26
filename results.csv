@@ -1,0 +1,17 @@
+experiment,accuracy,chance_level
+Baseline (always guess one),0.125,0.125
+"Linear SVM, split by run",0.712,0.125
+"Linear SVM, random split",0.819,0.125
+"Shuffled labels, mean",0.121,0.125
+"Shuffled labels, max",0.145,0.125
+Logistic regression,0.723,0.125
+Face vs house,1.0,0.5
+Region: ventral temporal (464 voxels),0.712,0.125
+Region: face-responsive (30 voxels),0.347,0.125
+Region: house-responsive (118 voxels),0.559,0.125
+Region: whole brain (own mask) (24083 voxels),0.566,0.125
+C sweep: C=0.0001,0.705,0.125
+C sweep: C=0.001,0.749,0.125
+C sweep: C=0.01,0.712,0.125
+C sweep: C=0.1,0.678,0.125
+C sweep: C=1,0.678,0.125
