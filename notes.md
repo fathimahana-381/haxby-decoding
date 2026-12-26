@@ -342,14 +342,36 @@ These are guesses.
 - Each exam in the face-vs-house test only has 18 scans (9 faces and 9 houses), so the score of a single fold can jump around a lot.
 - This is only one person (subject 2) and only the ventral temporal mask.
 
+## Day 19, 20 & 21: Checkpoint and freeze
 
+### What I did
+- Cleaned up the decoder notebook so that it runs from the top without missing anything, and froze the results.
+- Added a seed (np.random.seed(0) & random_state=0 for the SVM), put the cells in a clear order, added a text note above each cell, and fixed typos.
+- Added the Day 18 cells (logistic regression, face vs house) and a regions chart. Then used Restart and run all to check everythign works from scrach.
 
+### What I found while checking
+- The permutation test cell was missing from my notebook, even though I saved the picture on GitHub earlier. I couldn't find old cell, so I added it again. The numbers matched my earlier ones (shuffled mean 0.121, max 0.145, p=0.0476), so it's the same experiment.
+- The dataset's whole-brain mask file was broken (a 7 KB page, not a real mask), so I built my own mask. I wrote this in the notebook and the README.
+- Found some typos and fixed them up.
 
+### Results (frozen)
+- Baseline 0.125 (chance)
+- Linear SVM, split by run: 0.712 (std 0.065), about 5.7 time chance
+- Random split: 0.819, which is higher because of leackage
+- Shuffled labels: mean 0.121, max 0.145, p=0.048
+- Logistic regression: 0.723
+- C sweep: 0.678 to 0.749 (exploration, main result stays at C=0.01)
+- Face vs house: 1.0 (chance 0.5)
+- Regions: ventral temporal 0.712, whole brain (own mask) 0.566, house-responsive 0.599, face-responsive 0.347
+- Shuffled-label check for face vs house: 0.468
 
+### Notes
+1. What worked: splitting by run, with a baseline and permutation test, made my 71% result something I can trust.
+2. What failed: the dataset's whole-brain mask file was broken, so I had to build my own, and I also lost my permutation cell and had to redo it.
+3. What surprised me: logistic regression and the SVM gave almost the same score, scrambled pictures were decoded about as well as faces and cats, and the whole brain did worse than the ventral temporal region even though it has about 50 times more voxels.
+4. What I would do next: finish the one-page summary and my application, then try more subjects and compare the brain patterns with a neural network.
+5. What I don't understand yet: why scissors were the hardest category, whether face vs house is decoded from the category itself or just because the pictures look very different, and how to tune C properly without peeking at the test data.
 
+### Confused about: need clarification on importing the own data.
 
-
-
-
-
-
+#### NOTE: I used Claude for guidance on this project. Where it gave me code, wording;  tried to understand it before using it.
